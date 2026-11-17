@@ -11,7 +11,7 @@
 .object { cursor: pointer; }
 .object:focus-visible { outline: 2px dashed var(--accent); outline-offset: 6px; border-radius: 20%; }
 .object img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
-.machine { left: 17%; top: 13.330833cqw; width: 35%; aspect-ratio: 3 / 2; z-index: 2; }
+.machine { left: 7%; top: 16cqw; width: 31%; aspect-ratio: 3 / 2; z-index: 2; }
 .machineImage { position: relative; z-index: 2; filter: drop-shadow(0 7px 6px rgb(48 23 12 / .2)); transition: filter 250ms; }
 .screen { position: absolute; z-index: 1; left: 26.6%; top: 30.9%; width: 32.5%; height: 25.2%; transform: skewY(-6deg) skewX(5deg); transform-origin: top left; overflow: hidden; background: #092e30; border-radius: 3%; box-shadow: inset 0 0 18px #001416; }
 .preview { height: 100%; }
@@ -20,7 +20,7 @@
 .machine:is(:hover, :focus-within) .preview rect { transform: translate(var(--cohort-x), var(--cohort-y)); }
 .machine:is(:hover, :focus-within) .preview image { opacity: .55; }
 .machine:is(:hover, :focus-within) .machineImage { filter: drop-shadow(0 8px 10px rgb(38 167 144 / .22)); }
-.kitchen { left: 54%; top: 12.041667cqw; width: 35%; aspect-ratio: 3 / 2; z-index: 3; }
+.kitchen { left: 40%; top: 15.5cqw; width: 31%; aspect-ratio: 3 / 2; z-index: 3; }
 .pot { position: relative; z-index: 1; filter: drop-shadow(0 8px 7px rgb(48 23 12 / .2)); }
 .lid { position: absolute; z-index: 2; left: 20%; top: -2%; width: 68%; transform: translate(-4%, -8%) rotate(-12deg); transform-origin: 18% 65%; transition: transform 700ms cubic-bezier(.22, 1, .36, 1); }
 .kitchen:is(:hover, :focus-within) .lid { transform: translate(-12%, -26%) rotate(-25deg); }
@@ -34,6 +34,16 @@
 .objectLabel > span:first-child { color: #956d51; font: 9px var(--font-mono); }
 .marker { color: #b82220; font-size: 1.3em; }
 .kitchen .objectLabel { left: 15%; transform: rotate(3deg); }
+.mianji { left: 75%; top: 20cqw; width: 17%; aspect-ratio: 3 / 2; z-index: 4; }
+.mianjiStand { position: relative; display: block; width: 76%; margin: 0 auto; padding-bottom: 8%; }
+.mianjiSign { position: relative; z-index: 1; display: block; padding: 12% 15% 10%; background: #fcf1d9; border: 2px solid #6b4931; border-radius: 46% 47% 12% 10%; transform: rotate(-7deg); transform-origin: 50% 95%; box-shadow: 3px 4px 0 #573b2830; }
+.mianjiSign img { width: 100%; }
+.mianjiBase { position: absolute; bottom: 0; left: -9%; width: 120%; height: 12%; border: 2px solid #6b4931; border-radius: 50%; background: #b99162; box-shadow: 0 5px 7px #30170c30; }
+.matchSpark { position: absolute; right: -8%; top: 8%; color: #b52c26; font-size: clamp(16px, 2cqw, 30px); opacity: 0; transform: scale(.5); transition: opacity 200ms, transform 300ms; }
+.mianji:is(:hover, :focus-within) .mianjiSign { animation: chickHello 1.5s ease-in-out infinite; }
+.mianji:is(:hover, :focus-within) .matchSpark { opacity: 1; transform: scale(1); }
+.mianji .objectLabel { left: 8%; bottom: 0; }
+@keyframes chickHello { 0%, 100% { transform: rotate(-7deg); } 35% { transform: rotate(6deg) translateY(-4px); } 70% { transform: rotate(-3deg) translateY(-2px); } }
 .trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
 .trigger[aria-disabled='true'] { cursor: default; }
 .trigger:focus-visible { outline: 2px dashed var(--accent); outline-offset: 6px; border-radius: 20%; }
@@ -54,6 +64,12 @@
   .stage { display: flex; flex-direction: column; align-items: center; gap: 3rem; height: auto; aspect-ratio: auto; padding: 2rem 0 3rem; }
   .object { position: relative; left: auto; top: auto; width: min(92%, 440px); aspect-ratio: auto; display: flex; flex-direction: column; gap: 36px; }
   .trigger { aspect-ratio: 3 / 2; }
+  .mianji { width: min(72%, 280px); }
+  .mianji .trigger { aspect-ratio: auto; }
+  .mianjiStand { width: 65%; margin: 5% auto 0; }
+  .mianji .objectLabel { left: 15%; bottom: 0; }
+  .mianji[data-scroll-active='true'] .mianjiSign { animation: chickHello 1.5s ease-in-out infinite; }
+  .mianji[data-scroll-active='true'] .matchSpark { opacity: 1; transform: scale(1); }
   .objectLabel { font-size: 12px; }
   .thought { position: relative; order: -1; align-self: center; left: auto; bottom: auto; width: min(100%, 320px); min-height: 145px; padding: 16px 20px; font-size: 12px; transform: translateY(8px) rotate(-2deg); }
   .object:is(:hover, :focus-within) .thought,

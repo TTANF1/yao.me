@@ -25,13 +25,14 @@ Yao（前端工程师 + 内容创作者）的个人网站：简约克制风格�
 - 内容为 Markdown（`content/`），构建时解析（`lib/posts.ts`），无 CMS
 
 ## 目录架构
-- `app/[locale]/`：双语路由（`/zh` `/en`）——layout（Header/Footer/主题）、page（首页）、blog、notes、projects（实验室 + `projects/edgewise` 像素鉴证 Playground）、about
+- `app/[locale]/`：双语路由（`/zh` `/en`）——layout（Header/Footer/主题）、page（首页）、blog、notes、projects（实验室 + `projects/edgewise` 像素鉴证 Playground + `projects/mianji` 面叽产品展示）、about
 - `app/`：globals.css（含手写工具类）、feed.xml/route.ts（RSS）、sitemap.ts、robots.ts、api/support/route.ts（About AI 客服接口）
 - `components/`：header、footer、theme-provider、theme-toggle、locale-switcher、scramble-text（语言切换乱码动画）、reveal（滚动入场）、signature-watermark（首页签名水印）、project-card（旧版实验入口）、lab-workbench（手绘实验台列表与分层物件）、edgewise-preview（共用像素归组预览）、edgewise-playground（像素鉴证交互）、classified-archive（按年份机密档案袋）、mission-board（毛毡便签与原地全文阅读）、post-toc（左侧轮转目录）、mermaid-renderer、scroll-header、scroll-to-top、icons、nav-transition-bridge（导航过渡桥接）、post-list-link（列表→详情过渡链接）、back-link（详情→列表过渡返回）、game-home + game-home.module.css（红黑海报首页、分层视差与首次入场）、game-transition-link / game-transition-overlay（游戏化导航过渡）、support-chat + support-chat.module.css（About 页 AI 客服悬浮球/面板）
 - `content/posts|notes/{zh,en}/`：文章与随记；同名文件成对 = 中英双语
 - `lib/`：i18n、locale、messages（UI 文案）、posts（内容解析）、projects-data、site（站点配置：域名/社交/默认语言）、view-transition（语言切换/导航共用过渡槽位）、nav-transition（列表⇄详情导航过渡编排）、rehype-shiki（代码高亮）、support/（api.ts 服务端 FastAPI JSON/SSE 代理、sse.ts 共用有界事件解析与 types.ts 接口类型）
 - `.codex/boo-boo-kitchen/`：Boo Boo Kitchen 英语烹饪游戏设计入口（README.md）及玩法、美术、架构、Roadmap；用户已选 Three.js 路线，当前仅设计，尚未创建游戏路由或安装依赖。建议固定正交视角、三维厨房配二维手绘角色，按 M0–M5 完成首道菜，M6 扩展。
 - `games/boo-boo-kitchen/` 与 `public/games/boo-boo-kitchen/`：已建立游戏逻辑（scene/gameplay/data/services）与运行素材（models/textures/sprites/audio）目录骨架；游戏逻辑尚未实现且未安装 Three.js；列表已采用手绘实验台，厨房锅具是可选中介绍的待开发展示物，无游戏链接。
+- 面叽展示：`components/mianji-pipeline.tsx`（客户端交互流程）、`components/mianji-project.module.css`、`lib/mianji-data.ts`（中英文能力文案与同源 FAQ）、`public/projects/mianji/`（正式 SVG 母版副本、视频与海报）。
 
 ## 主要功能
 1. **中英双语**：路径路由；语言切换 = ViewTransition + ScrambleText 乱码洗牌动画（首帧即乱码，不等旧文案）
@@ -43,6 +44,7 @@ Yao（前端工程师 + 内容创作者）的个人网站：简约克制风格�
 7. **SEO**：sitemap、robots、RSS feed、opengraph-image
 8. 404 刷新回首页
 9. **About AI 客服（2026-10-27）**：`/zh|en/about` 右下角入口与 Claude 风格纸色阅读面板；浏览器 `components/support-chat.tsx` → Next.js `POST /api/support`（Accept: text/event-stream）→ Python FastAPI `POST /api/v1/chat/stream`，支持经校验片段流式输出、停止生成、自适应输入框、复制、来源展开和阅读滚动锁；不带 SSE Accept 继续走 `/api/v1/chat` 的 JSON 兼容接口。Python 独占检索、模型调用、数据库和会话历史；浏览器仅传 `{message, sessionId?, locale}`，不传 history，代理将 `session_id` / 来源行号转换为既有 UI 的 camelCase。`[n]` 引用与来源卡、About 专属样式保留。Next 仅用服务端 `SUPPORT_API_BASE_URL` / `SUPPORT_SITE_TOKEN`，单次上游最长 90 秒、`maxDuration=120`、不重试，进程内限流 5 次/分钟/IP。旧 TS Agent、检索、提示词及静态知识快照已删除。
+10. **面叽产品页（2026-11-17）**：实验台新增正式小鸡 SVG 立牌；按用户授权缩小机器与锅具至 31%，三物件同桌，保留桌面尺寸。`/zh|en/projects/mianji` 使用黑白留白、产品 UI 示意、四节点交互流水线、经历/匹配/招呼能力展示、30 秒实录和五组 FAQ。元数据、canonical/hreflang、SoftwareApplication / FAQPage / BreadcrumbList JSON-LD 及 sitemap 同步接入。
 
 ## 关键注意事项（踩过的坑，动手前必读）
 
@@ -142,7 +144,7 @@ Yao（前端工程师 + 内容创作者）的个人网站：简约克制风格�
    - 主体美术使用 public/games/main 下用户提供的桌面、机器、锅身和锅盖 PNG；原图均保留，next/image 按 sizes 优化交付。
    - 机器图 1536×1024 的屏幕开口使用百分比定位、skew 与裁切叠加 EdgewisePreview；替换机器资产后必须重新核对位置，不能只调整整个物件宽度。
    - 删除 lab-readout/notebook，介绍改为各 object 内上方的想法气泡（hover/focus-within 显示），以 left:50%/bottom:100% 相对定位，自动跟随用户手调位置。Edgewise 点击直接进入且禁止预取；保留 objectLabel。锅具词汇仅在鼠标 hover 时挂载，移出卸载以避免暂停在可见帧；后台/离开视口暂停，支持 reduced-motion。
-   - 厨房 availability=coming-soon 不提供链接；仅 playable 类型有 href。列表不加载 Three.js 或厨房游戏素材。不要为了介绍入口新增空白游戏路由。
+   - 厨房 availability=coming-soon 不提供链接；playable 与 showcase 类型有 href，面叽为 showcase。列表不加载 Three.js 或厨房游戏素材。不要为了介绍入口新增空白游戏路由。
    - PC 桌面 width:120%/left:-10% 是用户锁定的最佳展示尺寸，禁止自行改为100%。页面宽度限制为 min(1400px,83.333333%)，为两侧桌角预留空间，无横向裁切。stage 高度 calc(50cqw + 100px)，tableFrame 高度 calc(29.577465cqw + 100px) 保留底部额外100px。移动端恢复页面100%宽与流式布局。
    - 移动端（<=700px）隐藏桌面背景，物件与想法气泡改为纵向流式布局；气泡预留高度，避免显示时推移物件。scroll/resize 经 rAF 在视口中部 20%–80% 选择最靠近中心的物件，data-scroll-active 驱动气泡、像素归组、锅盖与单词动画，离开取消；监听与 rAF 在卸载时清理。桌面维持 hover/focus 交互与手调位置。
 
@@ -169,12 +171,20 @@ Yao（前端工程师 + 内容创作者）的个人网站：简约克制风格�
    - 来源展开为一块弱化淡底色的紧凑单行列表，无逐条卡片/边框；编号沿用 Python，展示标题：简介，长内容省略，完整说明与公开相对路径/行号保留在 title。lib/support/source.ts 从 excerpt 清理 Markdown/HTML 生成短介绍；仅在 github/<repo>.md 与 TTANF1/<repo> 标题身份匹配时构建固定 github.com 公开仓库链接，不将知识库相对路径伪装成网站路由。
    - 源码修改不更新已有 Docker 镜像，需另行重建并验收；真实模型 JSONL 遵循率、Cloudflare/Vercel 是否缓冲需在部署后检查，fake-provider 单测不能代替真实验收。
 
+22. **面叽展示边界（2026-11-17）**：
+   - `D:\Project\face-to-interview` 是独立 Windows / BOSS 直聘桌面产品，本站只展示，不导入其运行时代码，不连接账号或模型。能力文案依据当前源码；不虚构面试成功率、用户量、报价或公开下载入口。简历分析与岗位评分需要模型，相关内容会发往配置服务，不写“完全离线”。
+   - 列表小鸡直接复用 `assets/brand/mianji.svg` 正式母版；CSS 只画立牌/底座和 hover/focus 轻摆、星光，手机由既有 data-scroll-active 驱动；保留 reduced-motion 与后台暂停。桌面机器 left:7% / width:31%、锅具 left:40% / width:31%、小鸡 left:75% / top:20cqw / width:17%，底座与锅具底部齐平，标签贴立牌左下角（bottom:0）；手机点击壳随立牌自然高度，标签同样贴底。桌面图原锁定尺寸不变。
+   - 产品页流水线为明确标注的演示，四阶段每 3 秒流转，支持暂停、逐节点选择和下一步；离开视口、后台或 reduced-motion 停止自动运行，清理 timer / observer / 监听。其他功能组件同样使用虚构展示数据。
+   - `promo.mp4` 保留用户原始 1080p / 30 秒视频码流（约 21.9 MB），仅无损 remux 为 faststart，不使用早期 1.7 MB 有损版本；`preload="none"` + 海报 + 原生 controls，手动播放。视频来自真实应用界面的独立演示环境，须保留演示数据说明，回执不作为真实平台验收证据。
+   - FAQ 正文与 JSON-LD 共用 lib/mianji-data.ts；Metadata、sitemap 与中英路由同步。结构化数据只是 SEO/GEO 基础，不承诺富结果或 AI 引用。
+
 ## 内容结构约定
 - frontmatter 字段：`title` / `date` / `summary` / `aiUsed`（是否使用 AI，标注在文中）等；双语同名成对
 - 日期显示：中文全日期、英文缩写月份
 - 可选 frontmatter：`preserveLineBreaks: true` 将正文单次回车转为换行，空行继续分段，代码块与行内代码保持原样。默认关闭；当前仅 architecture-grows-from-business 中文稿开启，由 lib/remark-preserve-line-breaks.ts 在 Markdown AST 层处理。
 
 ## 当前状态
+- **面叽项目展示（2026-11-17，未提交）**：实验台加入正式 SVG 小鸡立牌与轻摆动效，机器、锅具按用户授权缩为 31%，三项目同桌。新增 `/zh|en/projects/mianji` 双语产品页、四节点交互流水线、经历/匹配/定制招呼展示、原画质 30 秒视频、五组 FAQ 和同源 JSON-LD，补齐 canonical/hreflang、OG/Twitter 与 sitemap；无新增依赖。视频按需加载并保留约 21.9 MB 原码流。ego-browser 已验证桌面、320/390px 手机、双语、明暗主题、入口/节点/FAQ、视频 1920×1080 播放和动态 reduced-motion；TypeScript、涉及文件 ESLint、diff 检查及 Webpack 生产构建通过（42 个静态页面，含双语面叽页）。未 commit/push/deploy。
 - **文章与图表（2026-11-13，未提交）**：新增 architecture-grows-from-business 双语文章；中文保留 Obsidian 手写正文、ai=false，英文译版 ai=true，日期采用导入日，新增中英文摘要。Mermaid 按 SVG viewBox 原始宽度封顶、窄屏等比缩小；animation-scheduler-framework 双语第六节移除互不干扰虚线，改为三个独立 Scheduler 并列。TypeScript、渲染器 ESLint、diff 检查通过；Webpack 本地浏览器确认桌面/手机图表与新稿双语页面、摘要，Turbopack 仍遇本机子进程连接异常。未 commit/push。
 - **提交 / 容器发布批次（2026-10-27）**：用户已授权前后端 commit、仅前端 push，并追加授权后端容器部署。本提交收录本次客服 UI、逐字动画/淡底来源列表、SSE代理与测试；前端通过 main 推送沿用 Vercel 自动部署。后端容器已构建重建且 healthy，保留持久卷；公开索引20篇、check-public violations=[]，真实容器问答3段delta + message + done（7来源，首段3.88s/总4.89s），Docker结构化stdout成功日志生效。后端61项测试、前端11项测试及Webpack生产构建通过；14题真实模型评测状态全部符合预期，引用范围/关键词各有q09未完全命中（0.8889），报告保留且不改基线。以下“未提交/未发布/未更新Docker”描述是阶段历史，以本条为准；公网Vercel/Cloudflare流式链路尚待上线后验收。
 - **来源列表 / 文字展开（2026-10-27，未提交）**：按用户要求取消来源逐条卡片，改为一块淡底色紧凑列表（浏览器实测每行21px），有 GitHub 公开来源身份的显示仓库链接与简介，其余显示标题：简述；新增 lib/support/source.ts。回答加入独立于网络片段的逐字队列与新换行淡入，最终来源/追问/复制等待正文显示完成；停止、清空、卸载、后台标签页与动态 reduced-motion 均处理队列收尾。TypeScript、涉及文件 ESLint、11项 SSE/来源回归通过；本地3000无头 Edge 验证整批 SSE 渐进显示、仅 message 无 delta、来源链接/21px无边框列表、桌面/手机深色、停止/清空显示尾段、模拟后台 visibility 与静态/动态 reduced-motion、中断草稿清理，无 pageerror。截图位于忽略的 node_modules/.cache/support-screenshots。前后端继续仅本地运行，未 commit/push/deploy，Docker未更新。

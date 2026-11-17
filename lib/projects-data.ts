@@ -6,7 +6,7 @@ interface ProjectInfo {
   kicker: string
   summary: string
   status: string
-  prop: 'edgewise' | 'kitchen'
+  prop: 'edgewise' | 'kitchen' | 'mianji'
   tags: string[]
   beforeImage?: string
   afterImage?: string
@@ -14,6 +14,7 @@ interface ProjectInfo {
 
 export type PlaygroundProject = ProjectInfo & (
   | { availability: 'playable'; href: string }
+  | { availability: 'showcase'; href: string }
   | { availability: 'coming-soon'; href?: never }
 )
 
@@ -43,6 +44,17 @@ const projects: Record<Locale, PlaygroundProject[]> = {
       status: '正在备料',
       tags: ['ENGLISH', 'COOKING', 'THREE.JS'],
     },
+    {
+      id: 'mianji',
+      prop: 'mianji',
+      availability: 'showcase',
+      name: '面叽',
+      kicker: '找工作，少一点重复。',
+      summary: '从简历经历到职位匹配，再到定制招呼与发送回执。把时间，留给面试。',
+      status: 'DESKTOP APP / 03',
+      href: '/projects/mianji',
+      tags: ['CAREER', 'AI', 'AUTOMATION'],
+    },
   ],
   en: [
     {
@@ -68,6 +80,17 @@ const projects: Record<Locale, PlaygroundProject[]> = {
       summary: 'Remember the ingredients, order in English, then chop and cook. Turn new words into a meal of your own.',
       status: 'PREPPING / COMING SOON',
       tags: ['ENGLISH', 'COOKING', 'THREE.JS'],
+    },
+    {
+      id: 'mianji',
+      prop: 'mianji',
+      availability: 'showcase',
+      name: 'Mianji · 面叽',
+      kicker: 'Less busywork. More possibility.',
+      summary: 'From your experience to job matching, tailored greetings and verified receipts. Make time for the interview.',
+      status: 'DESKTOP APP / 03',
+      href: '/projects/mianji',
+      tags: ['CAREER', 'AI', 'AUTOMATION'],
     },
   ],
 }
