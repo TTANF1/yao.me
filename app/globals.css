@@ -1154,6 +1154,7 @@ body:has([data-home-scene]) .game-header-tools > button:focus-visible { outline:
   .classified-year { height: auto; }
   .classified-year + .classified-year { margin-top: -35px; }
   .classified-folder { height: 172px; }
+  .classified-year:first-child .classified-folder { left: 20px; width: calc(var(--folder-width) - 20px); }
   .classified-folder-year { font-size: 3.6rem; }
   .classified-sheet-slot { position: relative; top: auto; left: 12px; width: calc(100% - 18px); display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms ease, margin 280ms ease; }
   .classified-file-list { min-height: 0; overflow: hidden; transform: translate(-8px, -25px); border-width: 0; box-shadow: none; }

@@ -122,6 +122,7 @@ Yao（前端工程师 + 内容创作者）的个人网站：简约克制风格�
    - 用单一 opened { year, pinned } 管理 hover/固定，仅一个年份展开。固定后 hover 其他年份不换目录；再次点击当前文件夹、关闭按钮、点击外部或 Esc 收回。离开延迟 180ms，键盘焦点仍在内部时保持预览。
    - 展开只由 data-open 驱动，禁止直接用 :hover/:focus-within 撑开目录，否则关闭后会马上重开。关闭目录设 inert，隐藏链接不能继续抢焦点；folder→sheet 区域连续，空白堆叠行 pointer-events:none。
    - 此处文案与编号使用 sans/mono，不扩大 Fusion Pixel 子集的使用范围；浅/深色各有低饱和纸色。CSS transition 可中断且支持 reduced-motion，无新增依赖。
+   - 人物彩蛋只挂在最新年份按钮内，由档案夹原有背板和前盖遮挡。手机为最新文件夹左侧留出额外 20px。保留原始透明 WebP，按其 VP8L 帧矩形、清除标记和时长在 Canvas 上绘制。角色侧滑 480ms 后单次播放 1800ms 扶镜动画，定格末帧并在 400ms 内缩回，隐藏 12 秒再从首帧开始。装饰层不响应指针或焦点，离开视口、切到后台或开启 reduced-motion 时停止循环；更换美术素材时确认帧格式与遮挡位置。
 15. **dev 首次编译竞态**：Turbopack 慢文件系统下，路由首次请求可能瞬时 404（编译未完成）——重试/热更新后恢复，非代码问题；验证过 git stash 对照原代码同样 200
 
 16. **列表页头部一致性**：
@@ -183,6 +184,7 @@ Yao（前端工程师 + 内容创作者）的个人网站：简约克制风格�
 - 可选 frontmatter：`preserveLineBreaks: true` 将正文单次回车转为换行，空行继续分段，代码块与行内代码保持原样。默认关闭；当前仅 architecture-grows-from-business 中文稿开启，由 lib/remark-preserve-line-breaks.ts 在 Markdown AST 层处理。
 
 ## 当前状态
+- **档案页人物彩蛋（2026-12-12，本地提交）**：基线 `5a3e423`，中文和英文档案页共用最新年份文件夹的角色侧滑及扶镜循环。已接入最终透明 WebP，无新增依赖。TypeScript、涉及文件 ESLint 和 diff 检查通过。Chromium 桌面双语及 320/390px 手机仿真验证首轮与重播各绘制 38 帧、隐藏约 12 秒、点击固定可用、页面无横向溢出；开启 reduced-motion 后关闭循环。
 - **面叽项目展示（2026-11-17，未提交）**：实验台加入正式 SVG 小鸡立牌与轻摆动效，机器、锅具按用户授权缩为 31%，三项目同桌。新增 `/zh|en/projects/mianji` 双语产品页、四节点交互流水线、经历/匹配/定制招呼展示、原画质 30 秒视频、五组 FAQ 和同源 JSON-LD，补齐 canonical/hreflang、OG/Twitter 与 sitemap；无新增依赖。视频按需加载并保留约 21.9 MB 原码流。ego-browser 已验证桌面、320/390px 手机、双语、明暗主题、入口/节点/FAQ、视频 1920×1080 播放和动态 reduced-motion；TypeScript、涉及文件 ESLint、diff 检查及 Webpack 生产构建通过（42 个静态页面，含双语面叽页）。未 commit/push/deploy。
 - **文章与图表（2026-11-13，未提交）**：新增 architecture-grows-from-business 双语文章；中文保留 Obsidian 手写正文、ai=false，英文译版 ai=true，日期采用导入日，新增中英文摘要。Mermaid 按 SVG viewBox 原始宽度封顶、窄屏等比缩小；animation-scheduler-framework 双语第六节移除互不干扰虚线，改为三个独立 Scheduler 并列。TypeScript、渲染器 ESLint、diff 检查通过；Webpack 本地浏览器确认桌面/手机图表与新稿双语页面、摘要，Turbopack 仍遇本机子进程连接异常。未 commit/push。
 - **提交 / 容器发布批次（2026-10-27）**：用户已授权前后端 commit、仅前端 push，并追加授权后端容器部署。本提交收录本次客服 UI、逐字动画/淡底来源列表、SSE代理与测试；前端通过 main 推送沿用 Vercel 自动部署。后端容器已构建重建且 healthy，保留持久卷；公开索引20篇、check-public violations=[]，真实容器问答3段delta + message + done（7来源，首段3.88s/总4.89s），Docker结构化stdout成功日志生效。后端61项测试、前端11项测试及Webpack生产构建通过；14题真实模型评测状态全部符合预期，引用范围/关键词各有q09未完全命中（0.8889），报告保留且不改基线。以下“未提交/未发布/未更新Docker”描述是阶段历史，以本条为准；公网Vercel/Cloudflare流式链路尚待上线后验收。

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Locale } from '@/lib/locale'
+import { ArchiveCharacter } from './archive-character'
 import { PostListLink } from './post-list-link'
 
 export interface ArchiveEntry {
@@ -137,6 +138,7 @@ export function ClassifiedArchive({ groups, locale }: { groups: ArchiveYear[]; l
                   setOpened((current) => current?.year === group.year && current.pinned ? null : { year: group.year, pinned: true })
                 }}
               >
+                {index === 0 && <ArchiveCharacter />}
                 <span className="classified-folder-back" aria-hidden="true" />
                 <span className="classified-folder-paper" aria-hidden="true" />
                 <span className="classified-folder-front" aria-hidden="true" />
