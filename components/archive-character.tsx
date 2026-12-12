@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { archiveCharacterLayout, chooseArchiveCharacterPlacement } from '@/lib/archive-character-placement'
 import { characterHeight, characterWidth, loadCharacterFrames } from '@/lib/archive-character-webp'
 import styles from './archive-character.module.css'
 
@@ -11,9 +12,16 @@ export function ArchiveCharacter() {
 
   useEffect(() => {
     const canvas = canvasRef.current
+    const mask = canvas?.parentElement
     const context = canvas?.getContext('2d')
-    const folder = canvas?.closest('button')
-    if (!canvas || !context || !folder) return
+    const folder = mask?.closest('button')
+    const page = folder?.closest('.classified-page')
+    if (!canvas || !mask || !context || !folder || !page) return
+
+    const obstacles = [
+      ...document.querySelectorAll('[data-site-header]'),
+      ...page.querySelectorAll('.classified-kicker, .classified-page-title, .classified-page-lead, .classified-archive-hint > span, .classified-folder, .classified-file-list'),
+    ].filter((element) => element !== folder)
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let inView = false
@@ -30,16 +38,35 @@ export function ArchiveCharacter() {
       cancelAnimationFrame(frameRequest)
       slide?.cancel()
       slide = undefined
+      delete mask.dataset.archiveCharacter
       context.clearRect(0, 0, characterWidth, characterHeight)
+    }
+
+    const waitForNextPeek = () => {
+      stop()
+      nextPeekAt = performance.now() + hiddenMs
+      timer = window.setTimeout(play, hiddenMs)
     }
 
     const play = () => {
       if (!frames || !shouldPlay()) return
+      const placement = chooseArchiveCharacterPlacement(archiveCharacterLayout(folder, obstacles))
+      if (!placement) {
+        waitForNextPeek()
+        return
+      }
+      const { box, tucked, peek, width } = placement
+      Object.assign(mask.style, {
+        left: `${box.left}px`,
+        top: `${box.top}px`,
+        width: `${box.right - box.left}px`,
+        height: `${box.bottom - box.top}px`,
+      })
+      canvas.style.width = `${width}px`
+      mask.dataset.archiveCharacter = placement.side
       const cycleFrames = frames
       const actionMs = cycleFrames.reduce((total, frame) => total + frame.duration, 0)
       const duration = enterMs + actionMs + exitMs
-      const tucked = 'translateX(0) rotate(0deg)'
-      const peek = 'translateX(var(--archive-character-slide)) rotate(-16deg)'
       const motion = canvas.animate([
         { transform: tucked, easing: 'cubic-bezier(.22,.68,.26,1)' },
         { transform: peek, offset: enterMs / duration },
@@ -52,6 +79,12 @@ export function ArchiveCharacter() {
       let nextFrameAt = 0
       const draw = () => {
         const elapsed = Number(motion.currentTime)
+        // Scrolling and opening another year can move blockers during the shot.
+        const layout = archiveCharacterLayout(folder, obstacles)
+        if (elapsed >= duration || !layout.fits(box) || box.right > layout.width - 8) {
+          waitForNextPeek()
+          return
+        }
         const actionTime = Math.max(0, elapsed - enterMs)
         // Apply intermediate rectangles even when a delayed paint skips frames.
         while (nextFrame < cycleFrames.length && nextFrameAt <= actionTime) {
@@ -66,13 +99,7 @@ export function ArchiveCharacter() {
           nextFrame++
         }
 
-        if (elapsed >= duration) {
-          stop()
-          nextPeekAt = performance.now() + hiddenMs
-          timer = window.setTimeout(play, hiddenMs)
-        } else {
-          frameRequest = requestAnimationFrame(draw)
-        }
+        frameRequest = requestAnimationFrame(draw)
       }
       draw()
     }
@@ -102,7 +129,7 @@ export function ArchiveCharacter() {
         }
         frames = decoded
         play()
-      }).catch(() => {
+      }, () => {
         // The folder stays usable if the decorative asset fails to load.
       }).finally(() => {
         if (loading === request) loading = undefined

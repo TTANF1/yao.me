@@ -1,28 +1,18 @@
 .mask {
-  --peek-room: clamp(34px, max(5vw - 5px, (100vw - 1160px) / 2 + 56px), 118px);
-  --archive-character-slide: clamp(-67px, 10px - var(--peek-room), -23px);
   position: absolute;
-  inset: 43px 0 0 calc(-1 * var(--peek-room));
   overflow: clip;
   pointer-events: none;
 }
 
+.mask:not([data-archive-character]) { display: none; }
+
 .character {
   position: absolute;
-  bottom: 0;
-  left: calc(var(--peek-room) + 3px);
-  width: clamp(54px, var(--peek-room) + 21px, 96px);
+  top: 0;
+  left: 0;
   height: auto;
-  transform-origin: 75% 100%;
-}
-
-@media (max-width: 760px) {
-  .mask {
-    --peek-room: 40px;
-    --archive-character-slide: -30px;
-  }
-
-  .character { width: 54px; }
+  max-width: none;
+  transform-origin: 0 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
