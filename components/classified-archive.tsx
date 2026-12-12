@@ -20,7 +20,11 @@ type OpenArchive = { year: string; pinned: boolean } | null
 const POSES = [-1.4, 1.1, -0.7, 1.7, -1]
 
 export function ClassifiedArchive({ groups, locale }: { groups: ArchiveYear[]; locale: Locale }) {
-  const [opened, setOpened] = useState<OpenArchive>(null)
+  // BlogPage passes the published archives in descending year order.
+  const [opened, setOpened] = useState<OpenArchive>(() => {
+    const latest = groups[0]
+    return latest ? { year: latest.year, pinned: false } : null
+  })
   const rootRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const copy = locale === 'zh'
