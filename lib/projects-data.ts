@@ -6,7 +6,7 @@ interface ProjectInfo {
   kicker: string
   summary: string
   status: string
-  prop: 'edgewise' | 'kitchen' | 'mianji'
+  prop: 'edgewise' | 'kitchen' | 'mianji' | 'grill'
   tags: string[]
   beforeImage?: string
   afterImage?: string
@@ -15,6 +15,7 @@ interface ProjectInfo {
 export type PlaygroundProject = ProjectInfo & (
   | { availability: 'playable'; href: string }
   | { availability: 'showcase'; href: string }
+  | { availability: 'external'; href: string }
   | { availability: 'coming-soon'; href?: never }
 )
 
@@ -55,6 +56,17 @@ const projects: Record<Locale, PlaygroundProject[]> = {
       href: '/projects/mianji',
       tags: ['CAREER', 'AI', 'AUTOMATION'],
     },
+    {
+      id: 'lets-grill',
+      prop: 'grill',
+      availability: 'external',
+      name: "Let's Grill",
+      kicker: '来烤点东西吧。',
+      summary: '听篝火噼啪作响，看食材一点点上色，把手里这串烤到刚刚好。',
+      status: 'MINI GAME / 04',
+      href: 'https://minigame.fyao.me/grill/',
+      tags: ['COZY', 'COOKING', 'THREE.JS'],
+    },
   ],
   en: [
     {
@@ -91,6 +103,17 @@ const projects: Record<Locale, PlaygroundProject[]> = {
       status: 'DESKTOP APP / 03',
       href: '/projects/mianji',
       tags: ['CAREER', 'AI', 'AUTOMATION'],
+    },
+    {
+      id: 'lets-grill',
+      prop: 'grill',
+      availability: 'external',
+      name: "Let's Grill",
+      kicker: 'Pull up a seat by the fire.',
+      summary: 'Listen to the fire crackle, watch your food turn golden, and take it off the heat when it’s just right.',
+      status: 'MINI GAME / 04',
+      href: 'https://minigame.fyao.me/grill/',
+      tags: ['COZY', 'COOKING', 'THREE.JS'],
     },
   ],
 }

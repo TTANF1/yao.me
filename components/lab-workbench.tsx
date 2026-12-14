@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { EdgewisePreview } from './edgewise-preview'
 import { GameTransitionLink } from './game-transition-link'
+import { GrillCampfire } from './grill-campfire'
 import styles from './lab-workbench.module.css'
 
 export function LabWorkbench({ projects, locale }: { projects: PlaygroundProject[]; locale: Locale }) {
@@ -76,8 +77,8 @@ export function LabWorkbench({ projects, locale }: { projects: PlaygroundProject
             sizes="(max-width: 1400px) 115vw, 1608px" alt="" draggable={false} />
         </div>
         {projects.map((item, index) => {
-          const className = `${styles.object} ${item.prop === 'edgewise' ? styles.machine : item.prop === 'kitchen' ? styles.kitchen : styles.mianji}`
-          const contents = item.prop === 'edgewise' ? <>
+          const className = `${styles.object} ${item.prop === 'edgewise' ? styles.machine : item.prop === 'kitchen' ? styles.kitchen : item.prop === 'grill' ? styles.grill : styles.mianji}`
+          const contents = item.prop === 'grill' ? <GrillCampfire className={styles.campfire} /> : item.prop === 'edgewise' ? <>
             <span className={styles.screen}><EdgewisePreview className={styles.preview} /></span>
             <Image className={styles.machineImage} src="/games/main/edgewise-machine.png" width={1536} height={1024}
               loading="eager" data-lab-asset
@@ -113,7 +114,13 @@ export function LabWorkbench({ projects, locale }: { projects: PlaygroundProject
           </>
           return (
             <div key={item.id} className={className} data-scroll-active={scrollActive === item.id} {...pointerHandlers}>
-              {item.availability !== 'coming-soon' ? (
+              {item.availability === 'external' ? (
+                <a className={styles.trigger} href={item.href} data-lab-object={item.id}
+                  aria-label={zh ? `开始玩 ${item.name}` : `Play ${item.name}`}
+                  aria-describedby={`lab-thought-${item.id}`}>
+                  {triggerContents}
+                </a>
+              ) : item.availability !== 'coming-soon' ? (
                 <GameTransitionLink className={styles.trigger} href={`/${locale}${item.href}`} prefetch={false}
                   data-lab-object={item.id}
                   aria-label={`${item.name} — ${item.prop === 'mianji' ? zh ? '了解项目' : 'explore the product' : zh ? '进入实验' : 'enter experiment'}`}
@@ -131,7 +138,9 @@ export function LabWorkbench({ projects, locale }: { projects: PlaygroundProject
                 <span className={styles.thoughtStatus}>{item.status}</span>
                 <strong>{item.kicker}</strong>
                 <span>{item.summary}</span>
-                <span className={styles.thoughtHint}>{item.prop === 'mianji'
+                <span className={styles.thoughtHint}>{item.prop === 'grill'
+                  ? zh ? '去篝火边烤一串 ↗' : 'Start grilling ↗'
+                  : item.prop === 'mianji'
                   ? zh ? '点击小鸡，认识面叽 ↗' : 'Click the chick. Meet Mianji ↗'
                   : item.availability === 'playable'
                     ? zh ? '点击机器，开始鉴证 ↗' : 'Click the machine to inspect ↗'
